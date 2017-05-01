@@ -19,7 +19,44 @@ These two options are mutually exclusive. Either one must be specified, but not 
 
 #### Timestamping
 
-OVST may timestamp the signature. Timestamping makes the signature on the VSIX live beyond the date the signing certificate expires. 
+OVST may timestamp the signature. Timestamping makes the signature on the VSIX live beyond the date the signing certificate expires. This is important if you want to ensure your VSIX remains correctly signed without having to publish a new VSIX package every time a certificate expires.
 
 >*Note*: Even if `-ta` is used to specify a SHA1 digest algorithm for the timestamp, the timestamp server must still be an RFC3161 compliant timestamp server. "Authenticode" style time stamp servers are not supported by VSIX signing.
 
+* `-timestamp-algorithm`: The timestamp digest algorithm. The default and recommended value is "SHA256" is no value is specified. Possible values:
+    * SHA1
+    * SHA256
+    * SHA384
+    * SHA512
+
+  Note that which algorithms are supported may vary by the timestamp server specified. This value is ignored if `--timestamp` is not specified.
+
+* `--timestamp`: The absolute URI of the timestamp server, such as "http://timestamp.example.com".
+
+#### Digest Algorithm
+
+Visual Studio 2015 and later require that parts within the VSIX package are digested with the SHA256 algorithm. However, Visual Studio 2013 and below do not support SHA256. Thus, it is not possible to develop a signed VSIX that works in both circumstances. If you need to support versions of Visual Studio with incompatible digest requirements, then two VSIX packages must be published.
+
+The default digest algorithm is SHA256, and may be specified with the `--file-digest` option.  Possible values:
+
+* SHA1
+* SHA256
+* SHA384
+* SHA512
+
+While OVST supports SHA384 and SHA512, no version of Visual Studio currently does. These options exist for future compatibility if Visual Studio ever gains support for these options, or if other software eventually is able to consume VSIX packages with a stronger digest algorithm.
+
+
+#### Resigning
+
+By default, OpenVsixSignTool does not sign an already signed package. However, the `--force` option is used to remove all existing signatures and sign it anew. This option must be used with a valid configuration of sign options.
+
+#### Short Notation
+
+Each command has a short form available. See `OpenVsixSignTool sign --help` for all forms.
+
+#### Exit Codes
+
+* `0`: the operation succeeded without errors.
+* `1`: the options specified are incorrect and creating a signature was not attempted. See the output for information about the specific incorrect options.
+* `2`: the operation failed. This occurs when the options are valid, but the package could not be signed. In this scenario, the package may have an incorrect or corrupt signature.
