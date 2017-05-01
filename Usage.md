@@ -61,3 +61,15 @@ Each command has a short form available. See `OpenVsixSignTool sign --help` for 
 * `0`: the operation succeeded without errors.
 * `1`: the options specified are incorrect and creating a signature was not attempted. See the output for information about the specific incorrect options.
 * `2`: the operation failed. This occurs when the options are valid, but the package could not be signed. In this scenario, the package may have an incorrect or corrupt signature.
+
+# Unsign
+
+Unsign may be used to remove all signature from a VSIX package. It has no options and takes a path to the VSIX package to unsign.
+
+Unsign removes all traces of a signature. If a signature is corrupt, this may be used to aide in the removal of all signatures, valid, invalid, or corrupt.
+
+#### Exit Codes
+
+* `0`: the operation succeeded without errors.
+* `1`: the options specified are incorrect and creating a signature was not attempted. See the output for information about the specific incorrect options.
+* `2`: the operation failed. This occurs when the options are valid, but the package could not be unsigned. This occurs when the package is not signed.
