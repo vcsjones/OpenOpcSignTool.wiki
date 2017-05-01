@@ -35,8 +35,6 @@ OVST may timestamp the signature. Timestamping makes the signature on the VSIX l
 
 #### Digest Algorithm
 
-Visual Studio 2015 and later require that parts within the VSIX package are digested with the SHA256 algorithm. However, Visual Studio 2013 and below do not support SHA256. Thus, it is not possible to develop a signed VSIX that works in both circumstances. If you need to support versions of Visual Studio with incompatible digest requirements, then two VSIX packages must be published.
-
 The default digest algorithm is SHA256, and may be specified with the `--file-digest` option.  Possible values:
 
 * SHA1
