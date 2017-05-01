@@ -1,8 +1,8 @@
 Usage
 =====
 
-1. [Sign](#sign)
-2. [Unsign](#unsign)
+1. [Sign](#sign) - See for signing a package.
+2. [Unsign](#unsign) - See for unsigning a package.
 
 # Overview
 
