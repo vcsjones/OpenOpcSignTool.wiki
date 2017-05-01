@@ -1,6 +1,9 @@
 Usage
 =====
 
+1. [Sign](#sign)
+2. [Unsign](#unsign)
+
 # Overview
 
 OVST is designed to have commands specified in the structure of `OpenVsixSignTool.exe <command name> [<command options>] <vsix package>`. For any command, `OpenVsixSignTool <command name> --help` can be used to get additional information about the command and options.
