@@ -1,14 +1,15 @@
 Usage
 =====
 
-1. [Sign](#sign) - See for signing a package.
-2. [Unsign](#unsign) - See for unsigning a package.
+1. [Sign (Certificate)](#sign-certificate) - See for signing a package with a certificate.
+2. [Sign (Azure Key Vault)](#sign-azure-key-vault) - See for signing a package with a certificate.
+3. [Unsign](#unsign) - See for unsigning a package.
 
 # Overview
 
 OVST is designed to have commands specified in the structure of `OpenVsixSignTool.exe <command name> [<command options>] <vsix package>`. For any command, `OpenVsixSignTool <command name> --help` can be used to get additional information about the command and options.
 
-# `sign`
+# `sign` (Certificate)
 
 The sign command is used to sign, or resign, a VSIX package. It can optionally specify a timestamp to the signature if a timestamp server is specified in the options.
 
@@ -26,7 +27,7 @@ OVST may timestamp the signature. Timestamping makes the signature on the VSIX l
 
 >*Note*: Even if `-ta` is used to specify a SHA1 digest algorithm for the timestamp, the timestamp server must still be an RFC3161 compliant timestamp server. "Authenticode" style time stamp servers are not supported by VSIX signing.
 
-* `-timestamp-algorithm`: The timestamp digest algorithm. The default and recommended value is "SHA256" is no value is specified. Possible values:
+* `--timestamp-algorithm`: The timestamp digest algorithm. The default and recommended value is "SHA256" is no value is specified. Possible values:
     * SHA1
     * SHA256
     * SHA384
@@ -73,3 +74,7 @@ Unsign removes all traces of a signature. If a signature is corrupt, this may be
 * `0`: the operation succeeded without errors.
 * `1`: the options specified are incorrect and creating a signature was not attempted. See the output for information about the specific incorrect options.
 * `2`: the operation failed. This occurs when the options are valid, but the package could not be unsigned. This occurs when the package is not signed.
+
+# `sign` (Azure Key Vault)
+
+Signing operations using certificates in Azure Key Vault is also possible. 
